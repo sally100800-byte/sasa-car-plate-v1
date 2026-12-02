@@ -53,14 +53,13 @@ function applyFiveRule(digits){
   return chars.filter((d,i)=>d!=="5"||i===0||i===chars.length-1).join("");
 }
 /* 0 為變色龍：含 0 的組合承接前一磁場；若沒有前一磁場則以伏位起算。
-   00 固定為伏位。開頭 5 所在首組為伏位；結尾 5 承接前一磁場。 */
+   包含 00 在內的所有含 0 組合均承接前一磁場；若無前一磁場才以伏位起算。開頭 5 所在首組為伏位；結尾 5 承接前一磁場。 */
 function splitAndClassify(digits){
   if(digits.length<2)throw new Error("車牌轉換後不足兩位數，無法進行磁場分析。");
   const pairs=[];let previousField=null;
   for(let i=0;i<digits.length-1;i++){
     const pair=digits.slice(i,i+2);let field;
-    if(pair==="00"){field="伏位";previousField=field;}
-    else if(pair.includes("0")){field=previousField||"伏位";previousField=field;}
+    if(pair.includes("0")){field=previousField||"伏位";previousField=field;}
     else if(i===0&&digits[0]==="5"){field="伏位";previousField=field;}
     else if(i===digits.length-2&&digits[digits.length-1]==="5"){field=previousField||"伏位";previousField=field;}
     else{field=PAIR_TO_FIELD[pair];if(!field)throw new Error("數字組合 "+pair+" 不在 SASA 磁場表內，請檢查輸入或規則資料。");previousField=field;}
