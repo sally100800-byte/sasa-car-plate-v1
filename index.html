@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#24213f">
+  <meta name="description" content="SASA 數字易經車牌分析系統">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>SASA｜數字易經車牌分析</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">S</div>
+      <div>
+        <div class="brand-name">SASA</div>
+        <div class="brand-sub">DIGITAL ENERGY · 數字易經美學</div>
+      </div>
+      <span class="version">V1.0</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">SASA 數字易經專屬工具</p>
+      <h1>車牌磁場分析</h1>
+      <p class="hero-copy">看懂車牌數字，認識流動中的能量組合。</p>
+      <form id="plate-form" class="plate-form">
+        <label for="plate-input">輸入車牌號碼</label>
+        <input id="plate-input" name="plate" type="text" maxlength="16"
+          placeholder="例如：EPJ6258" autocomplete="off" autocapitalize="characters"
+          spellcheck="false" required>
+        <button type="submit" class="primary-button">開始磁場分析</button>
+        <p class="input-hint">支援英文字母與數字，可輸入連字號或空格。</p>
+      </form>
+    </section>
+
+    <section id="error-box" class="error-box" role="alert" hidden></section>
+
+    <section id="result-section" class="results" hidden aria-live="polite">
+      <div class="result-heading">
+        <div>
+          <p class="eyebrow">ANALYSIS RESULT</p>
+          <h2>車牌分析結果</h2>
+        </div>
+        <button id="share-button" class="secondary-button" type="button">分享結果</button>
+      </div>
+      <div class="plate-result"><span>分析車牌</span><strong id="result-plate"></strong></div>
+
+      <div class="summary-grid">
+        <article class="summary-card main-card">
+          <span class="card-label">主磁場</span>
+          <strong id="main-fields">—</strong>
+          <small id="main-count"></small>
+        </article>
+        <article class="summary-card sub-card">
+          <span class="card-label">副磁場</span>
+          <strong id="sub-fields">—</strong>
+          <small id="sub-count"></small>
+        </article>
+      </div>
+
+      <article class="panel">
+        <div class="panel-title">
+          <h3>八大磁場分布</h3>
+          <span>依出現次數排列</span>
+        </div>
+        <div id="field-list" class="field-list"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-title">
+          <h3>磁場組合觀察</h3>
+          <span>依 SASA V1.0 指定組合</span>
+        </div>
+        <div id="combo-list" class="combo-list"></div>
+      </article>
+
+      <p class="disclaimer">本分析依 SASA 數字易經規則提供數字磁場參考，並非對人生、財務或行車安全的保證。</p>
+      <button id="reset-button" class="reset-button" type="button">重新分析另一組車牌</button>
+    </section>
+
+    <footer>
+      <div class="footer-brand">SASA 數字能量美學</div>
+      <div>© SASA · DIGITAL ENERGY</div>
+    </footer>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>

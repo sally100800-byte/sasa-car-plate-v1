@@ -1,0 +1,26 @@
+{
+  "name": "SASA 數字易經車牌分析",
+  "short_name": "SASA 車牌分析",
+  "description": "SASA 數字易經專屬車牌磁場分析工具",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbfaff",
+  "theme_color": "#24213f",
+  "lang": "zh-TW",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
