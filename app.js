@@ -113,6 +113,6 @@ if(typeof document!=="undefined"){
   document.getElementById("copy-button").addEventListener("click",copyReport);
   document.getElementById("share-button").addEventListener("click",async()=>{if(!latest)return;const txt=buildReport(latest);if(navigator.share){try{await navigator.share({title:"SASA 車牌分析報告",text:txt});}catch(e){if(e.name!=="AbortError")copyReport();}}else copyReport();});
   document.getElementById("line-button").addEventListener("click",()=>{if(!latest)return;const url="https://line.me/R/msg/text/?"+encodeURIComponent(buildReport(latest));window.open(url,"_blank","noopener,noreferrer");});
-  if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=2").catch(()=>{}));
+  if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=3").catch(()=>{}));
 }
 if(typeof module!=="undefined"&&module.exports)module.exports={LETTER_VALUES,FIELD_PAIRS,FIELD_INFO,normalizePlate,plateToDigits,applyFiveRule,splitAndClassify,analyzePlate,buildReport};
