@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#d9d8f2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="SASA車牌分析">
+  <meta name="description" content="SASA 數字易經車牌分析系統，認識車牌數字磁場與能量組合。">
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap');
+:root{--ink:#302c4b;--muted:#88839b;--purple:#766b9f;--lav:#e9e8f7;--pink:#e9cbd5;--rose:#b8758d;--gold:#c7a66b;--line:#e9e5ef;--paper:#fff;--bg:#f7f6fc;--green:#668c7c}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 12% 0%,#e5e4f5 0,transparent 38%),radial-gradient(ellipse at 100% 25%,#f5e5eb 0,transparent 35%),linear-gradient(180deg,#f2f1fa 0,#fbfaff 440px,#fff 100%);font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif}
+button,input{font:inherit}
+.app-shell{width:min(100% - 30px,760px);margin:0 auto;padding:22px 0 34px}
+.topbar{display:flex;align-items:center;gap:12px;padding:2px 2px 22px}
+.brand-mark{width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,#a7a5d0,#665d91);color:#fff;display:grid;place-items:center;font-family:Georgia,serif;font-size:26px;box-shadow:0 7px 18px #5144772b}
+.brand-name{font-weight:800;letter-spacing:3px;font-size:17px}
+.brand-sub{color:var(--muted);font-size:9px;letter-spacing:1.1px;margin-top:2px}
+.version{margin-left:auto;border:1px solid #d9d2e9;border-radius:99px;padding:6px 10px;color:#77709a;font-size:9px;letter-spacing:1px;background:#ffffff8c}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#77769f 0%,#9189b2 48%,#bd8fa3 100%);color:#fff;border-radius:27px;padding:32px clamp(20px,5vw,42px) 27px;box-shadow:0 18px 40px #554a752b}
+.hero:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #ffffff30;border-radius:50%;right:-105px;top:-120px;box-shadow:0 0 0 28px #ffffff0d,0 0 0 58px #ffffff0a;pointer-events:none}
+.hero-orbit{position:absolute;border:1px solid #ffffff26;border-radius:50%;pointer-events:none}.orbit-one{width:180px;height:180px;right:-42px;bottom:-115px}.orbit-two{width:120px;height:120px;right:25px;bottom:-83px}
+.eyebrow{color:#dcd4ed;letter-spacing:2px;font-size:10px;font-weight:700;margin:0 0 8px}
+h1{position:relative;z-index:1;font-size:clamp(29px,7vw,40px);line-height:1.28;letter-spacing:1px;margin:0}
+h1 span{color:#f8e6d0}
+.hero-copy{color:#f0eaf4;font-size:13px;margin:12px 0 24px;position:relative;z-index:1}
+.plate-form{display:grid;gap:10px;position:relative;z-index:1}
+.plate-form label{font-size:13px;color:#fff;font-weight:600}
+.plate-form input{width:100%;border:2px solid #e6ddec;border-radius:15px;background:#fff;color:#38324f;text-align:center;letter-spacing:4px;font-size:clamp(22px,5vw,29px);font-weight:800;padding:15px 12px;outline:none;text-transform:uppercase;box-shadow:0 5px 14px #33284d18}
+.plate-form input:focus{border-color:#dfc38f;box-shadow:0 0 0 4px #dfc38f3d}
+.primary-button{border:0;border-radius:15px;background:linear-gradient(90deg,#f0d9df,#e5c1cf 55%,#d8b7c8);color:#49374c;font-weight:800;padding:15px;cursor:pointer;box-shadow:0 7px 18px #39264038;transition:transform .15s}
+.primary-button span{margin-left:8px;font-size:18px}
+.primary-button:active,.secondary-button:active,.line-button:active,.reset-button:active{transform:translateY(1px)}
+.input-hint{margin:0;color:#eee8f3;font-size:11px;text-align:center}
+.error-box{margin:16px 0;padding:13px 15px;border-radius:13px;background:#fff0f2;border:1px solid #efcbd3;color:#9b4056;font-size:13px}
+.results{margin-top:27px}
+.result-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+.result-heading .eyebrow,.panel-title .eyebrow,.section-heading .eyebrow{color:var(--rose)}
+h2{margin:0;font-size:23px}
+.secondary-button{border:1px solid #ded7e8;border-radius:99px;background:#fff;color:#75678e;padding:9px 14px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.plate-result{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px 17px;margin-bottom:13px;box-shadow:0 5px 18px #5144770a}
+.plate-result>div{display:grid;gap:5px;min-width:0}.result-label,.card-label{color:var(--muted);font-size:11px}.plate-result strong{font-size:21px;letter-spacing:2px;overflow-wrap:anywhere}.number-conversion{text-align:right}.number-conversion strong{font-size:17px;color:#796e9c;letter-spacing:1px}
+.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:13px}
+.summary-card{min-height:118px;border-radius:18px;padding:17px;display:flex;flex-direction:column;gap:7px;border:1px solid transparent;box-shadow:0 5px 17px #5144770b}
+.main-card{background:linear-gradient(145deg,#eeebf8,#e5e2f3);border-color:#ded8ef}.sub-card{background:linear-gradient(145deg,#fbf1f1,#f6e7ec);border-color:#eedde3}
+.summary-card strong{font-size:21px;line-height:1.4}.summary-card small{color:var(--muted);font-size:11px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:13px 0;box-shadow:0 6px 20px #51447709}
+.panel-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.panel-title .eyebrow{margin-bottom:4px}.panel-title h3,.section-heading h3{margin:0;font-size:18px}.panel-title>span{color:var(--muted);font-size:10px}
+.field-list{display:grid;gap:12px}.field-row{display:grid;grid-template-columns:54px 1fr 48px;align-items:center;gap:10px;font-size:12px}.field-name{font-weight:700}.track{height:9px;background:#f0edf4;border-radius:99px;overflow:hidden}.bar{height:100%;border-radius:99px;background:linear-gradient(90deg,#a8a2d1,#d6a9bc)}.field-count{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;color:#71678d}.field-count.zero{color:#c4bfcc;font-weight:500}
+.field-note{margin:14px 0 0;color:var(--muted);font-size:10px;line-height:1.7}
+.interpretation-section{margin:26px 0}.section-heading{margin:0 2px 13px}.section-heading .eyebrow{margin-bottom:5px}.section-heading>p:last-child{font-size:11px;color:var(--muted);margin:6px 0 0}
+.interpretation-list{display:grid;gap:10px}.field-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px 16px;box-shadow:0 4px 15px #51447708}.field-card[hidden]{display:none}.field-card-head{display:flex;align-items:center;gap:9px;margin-bottom:8px}.field-dot{width:9px;height:9px;border-radius:50%;background:var(--dot,#a8a2d1);flex:none}.field-card h4{font-size:15px;margin:0}.field-badge{margin-left:auto;border-radius:99px;background:#f2eff8;color:#776c95;font-size:10px;padding:4px 8px}.field-card p{font-size:12px;line-height:1.8;color:#625d73;margin:0}.field-card .reminder{margin-top:7px;padding-top:7px;border-top:1px solid #f0edf4;color:#898197}
+.share-panel{display:flex;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(120deg,#f0eef8,#fbf0f3);border:1px solid #e9e1ef;border-radius:17px;padding:17px}.share-panel strong{font-size:14px}.share-panel p{font-size:11px;color:var(--muted);margin:4px 0 0}.share-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.line-button{border:0;border-radius:99px;background:#4dba75;color:#fff;padding:10px 13px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.disclaimer{color:#9993a4;font-size:10px;line-height:1.8;margin:16px 4px}.reset-button{width:100%;border:1px solid #d9d1e5;background:#fff;color:#766b9f;border-radius:14px;padding:13px;font-weight:700;cursor:pointer}
+footer{text-align:center;color:#aaa4b2;font-size:9px;letter-spacing:1px;padding:30px 0 5px}.footer-brand{color:#766b9f;font-weight:800;font-size:11px;margin-bottom:5px}
+[hidden]{display:none!important}
+@media(max-width:520px){.app-shell{width:min(100% - 22px,760px);padding-top:13px}.hero{border-radius:22px;padding:26px 19px 22px}.summary-card{padding:14px;min-height:110px}.summary-card strong{font-size:18px}.panel{padding:15px}.plate-result{align-items:flex-start}.plate-result strong{font-size:18px}.number-conversion strong{font-size:15px}.share-panel{align-items:flex-start;flex-direction:column}.share-actions{justify-content:flex-start}.field-row{grid-template-columns:50px 1fr 38px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+  </style>
+<title>SASA數字易經車牌分析</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">S</div>
+      <div class="brand-copy">
+        <div class="brand-name">SASA</div>
+        <div class="brand-sub">DIGITAL ENERGY · 數字易經美學</div>
+      </div>
+      <span class="version">SASA SYSTEM</span>
+    </header>
+
+    <section class="hero">
+      <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+      <p class="eyebrow">SASA 數字易經專屬工具</p>
+      <h1>SASA數字易經<br><span>車牌分析</span></h1>
+      <p class="hero-copy">從一組車牌數字，看見磁場組合與生活提醒。</p>
+      <form id="plate-form" class="plate-form">
+        <label for="plate-input">輸入車牌號碼</label>
+        <input id="plate-input" name="plate" type="text" maxlength="16"
+          placeholder="例如：RC2287" autocomplete="off" autocapitalize="characters"
+          spellcheck="false" required>
+        <button type="submit" class="primary-button">開始磁場分析 <span aria-hidden="true">→</span></button>
+        <p class="input-hint">支援英文字母與數字，可輸入空格或連字號</p>
+      </form>
+    </section>
+
+    <section id="error-box" class="error-box" role="alert" hidden></section>
+
+    <section id="result-section" class="results" hidden aria-live="polite">
+      <div class="result-heading">
+        <div><p class="eyebrow">ANALYSIS RESULT</p><h2>車牌分析報告</h2></div>
+        <button id="share-button" class="secondary-button" type="button">分享報告 ↗</button>
+      </div>
+      <div class="plate-result">
+        <div><span class="result-label">分析車牌</span><strong id="result-plate"></strong></div>
+        <div class="number-conversion"><span class="result-label">字母數字轉換</span><strong id="converted-number"></strong></div>
+      </div>
+
+      <div class="summary-grid">
+        <article class="summary-card main-card">
+          <span class="card-label">主磁場</span><strong id="main-fields">—</strong>
+          <small id="main-count"></small>
+        </article>
+        <article class="summary-card sub-card">
+          <span class="card-label">副磁場</span><strong id="sub-fields">—</strong>
+          <small id="sub-count"></small>
+        </article>
+      </div>
+
+      <article class="panel distribution-panel">
+        <div class="panel-title"><div><p class="eyebrow">FIELD DISTRIBUTION</p><h3>八大磁場統計</h3></div><span>完整顯示八種磁場</span></div>
+        <div id="field-list" class="field-list"></div>
+        <p class="field-note">主磁場依出現次數判定；若次數相同，會同時列為主磁場。</p>
+      </article>
+
+      <section class="interpretation-section">
+        <div class="section-heading"><p class="eyebrow">ENERGY INTERPRETATION</p><h3>磁場特質與生活提醒</h3><p>以下內容依 SASA 數字易經磁場分類作為觀察參考。</p></div>
+        <div id="interpretation-list" class="interpretation-list"></div>
+      </section>
+
+      <div class="share-panel">
+        <div><strong>把這份分析分享出去</strong><p>可複製報告文字，或透過 LINE 傳送給朋友。</p></div>
+        <div class="share-actions">
+          <button id="copy-button" class="secondary-button" type="button">複製分析</button>
+          <button id="line-button" class="line-button" type="button">分享至 LINE</button>
+        </div>
+      </div>
+      <p class="disclaimer">本分析為 SASA 數字易經的磁場觀察與生活提醒，屬於文化及個人參考，不代表實際財務、健康、性格或行車安全結果，也不能取代專業判斷。行車安全仍應以遵守交通規則、車況檢查及安全駕駛為準。</p>
+      <button id="reset-button" class="reset-button" type="button">重新分析另一組車牌</button>
+    </section>
+
+    <footer><div class="footer-brand">SASA 數字能量美學</div><div>© SASA · DIGITAL ENERGY</div></footer>
+  </main>
+  <script>
+/* SASA 數字易經車牌分析 V2.0
+   使用 SASA 專屬字母轉換與八大磁場表；不公開逐組配對過程。 */
+"use strict";
+
+const LETTER_VALUES = Object.freeze({
+  A:"1",B:"2",C:"3",D:"4",E:"5",F:"6",G:"7",H:"8",I:"9",
+  J:"10",K:"11",L:"12",M:"13",N:"14",O:"16",P:"15",Q:"17",
+  R:"18",S:"19",T:"20",U:"21",V:"22",W:"23",X:"24",Y:"25",Z:"26"
+});
+const FIELD_PAIRS = Object.freeze({
+  "生氣":["14","28","39","41","67","76","82","93"],
+  "天醫":["13","27","31","49","68","72","86","94"],
+  "延年":["19","26","34","43","62","78","87","91"],
+  "伏位":["11","22","33","44","66","77","88","99"],
+  "禍害":["17","23","32","46","64","71","89","98"],
+  "六煞":["16","29","38","47","61","74","83","92"],
+  "五鬼":["18","24","36","42","63","79","81","97"],
+  "絕命":["12","21","37","48","69","73","84","96"]
+});
+const FIELD_ORDER=["生氣","天醫","延年","伏位","禍害","六煞","五鬼","絕命"];
+const PAIR_TO_FIELD=Object.freeze(Object.fromEntries(
+  Object.entries(FIELD_PAIRS).flatMap(([field,pairs])=>pairs.map(pair=>[pair,field]))
+));
+const FIELD_INFO={
+  "生氣":{tag:"人緣・機會",color:"#8fae9c",summary:"象徵活力、人際互動與機會流動。可把握交流、合作及拓展視野的時機。",wealth:"適合透過人脈、合作與資訊交流尋找機會；重大財務決策仍應回到實際評估。",career:"有利於團隊互動、開發新方向與跨領域合作，記得把想法落實成計畫。",benefactor:"可多參與社群、交流與互助，讓願意支持彼此的人際連結自然發生。",relationship:"重視互動與分享，也要留意傾聽，避免只顧熱絡而忽略對方感受。",safety:"保持愉快心情仍要專注駕駛；不因熟悉路線而分心。"},
+  "天醫":{tag:"思考・資源",color:"#c5a66b",summary:"象徵理性思考、資源整合與照顧能力。提醒自己善用資訊，做出穩健選擇。",wealth:"可重視預算、現金流與長期規劃；不宜只憑感覺投入資金。",career:"適合整理流程、專業累積與資源配置，讓能力轉化為實際成果。",benefactor:"留意能提供專業建議、資訊或實際協助的人，也保持互相支持。",relationship:"多以理解和關懷建立信任，同時清楚表達自己的需求。",safety:"出發前確認車況與路線；疲勞或身體不適時避免勉強駕駛。"},
+  "延年":{tag:"責任・執行",color:"#8d91bd",summary:"象徵責任感、組織力與持續執行。提醒自己穩定前進，也保留彈性。",wealth:"適合設定目標、紀律管理與逐步累積；避免因過度求穩而錯失合理機會。",career:"重視承擔與執行力，適合把工作拆成步驟並持續追蹤。",benefactor:"可靠與守信有助建立長期合作；遇到難題也要適時開口求助。",relationship:"容易習慣扛起責任，記得分工、溝通，不必凡事獨自承擔。",safety:"行車保持耐心與安全距離，不急於超車或搶快。"},
+  "伏位":{tag:"累積・穩定",color:"#aaa3c8",summary:"象徵蓄勢、重複與穩定累積。提醒自己觀察節奏，適時整理方向。",wealth:"適合檢視固定支出、儲蓄習慣與長期目標；避免因遲疑而不做必要調整。",career:"適合打底、精進熟悉的專業；階段性檢視能避免停留在原地。",benefactor:"既有關係值得經營，也可以主動拓展新連結，不必只等待機會。",relationship:"重視熟悉與安全感，適時說出心聲，避免把想法悶在心裡。",safety:"固定做好輪胎、燈光與煞車檢查，養成穩定的安全習慣。"},
+  "禍害":{tag:"表達・溝通",color:"#d59aa5",summary:"象徵表達、溝通與情緒反應。提醒自己留意說話方式及訊息傳遞。",wealth:"涉及金錢時要確認條件、合約與細節，避免因口頭承諾或急於回應而誤會。",career:"溝通前先釐清重點，重要事項留下紀錄，減少不必要的摩擦。",benefactor:"以誠懇、清楚的表達維繫關係；意見不同時先聽完再回應。",relationship:"情緒升高時先停一下，避免用急促語氣造成誤解。",safety:"開車不因喇叭、插隊或路怒而情緒化，保持冷靜並專注路況。"},
+  "六煞":{tag:"感受・人際",color:"#9b9fc8",summary:"象徵感受力、人際互動與關係中的細膩變化。提醒自己照顧情緒界線。",wealth:"避免因人情壓力做財務決定；借貸、合資與代墊都要先確認規則。",career:"留意團隊氣氛與合作界線，重要決策仍以事實和目標為依據。",benefactor:"培養互信但保有界線，遇到合作邀約應先了解彼此期待。",relationship:"敏感度有助理解他人，也要避免過度猜測；直接溝通更能減少誤會。",safety:"情緒起伏或注意力不集中時，先休息再上路。"},
+  "五鬼":{tag:"變化・創意",color:"#b28cae",summary:"象徵變動、創意與思路轉換。提醒自己面對變化時先整理資訊、再採取行動。",wealth:"避免衝動投資或追逐短期消息；先做風險評估並保留緊急預備金。",career:"創意與彈性可帶來新方法，重要流程仍需確認、備份與檢核。",benefactor:"保持開放心態接觸不同領域，但合作前應確認資訊與承諾。",relationship:"變化多時更需要坦白溝通，避免忽冷忽熱或突然做決定。",safety:"行車前確認導航與車況，避免邊開車邊操作手機或臨時改變路線。"},
+  "絕命":{tag:"行動・決斷",color:"#b97e89",summary:"象徵行動力、決斷與強烈推進。提醒自己在快速行動前先評估風險。",wealth:"重大金錢決定先設定停損與可承受範圍，避免衝動或過度承擔。",career:"行動力可用於突破難題，搭配計畫、檢查與團隊討論更穩妥。",benefactor:"尊重不同意見並適時尋求第二意見，讓決斷建立在充分資訊上。",relationship:"表達立場時留意語氣，堅定不等於強硬，也要保留協商空間。",safety:"切勿急踩油門、搶快或疲勞駕駛；遵守速限並預留反應距離。"}
+};
+
+function normalizePlate(input){
+  const value=String(input??"").toUpperCase().replace(/[\s-]/g,"");
+  if(!value)throw new Error("請先輸入車牌號碼。");
+  if(!/^[A-Z0-9]+$/.test(value))throw new Error("車牌只能包含英文字母與數字。");
+  if(!/[A-Z]/.test(value)||!/[0-9]/.test(value))throw new Error("請輸入同時包含英文字母與數字的車牌。");
+  return value;
+}
+function plateToDigits(plate){
+  let out="";
+  for(const char of normalizePlate(plate)){
+    if(/[A-Z]/.test(char)){const v=LETTER_VALUES[char];if(!v)throw new Error("無法辨識英文字母："+char);out+=v;}
+    else out+=char;
+  }
+  return out;
+}
+/* 5 規則：中間的 5 刪除；開頭與結尾的 5 保留。 */
+function applyFiveRule(digits){
+  const chars=[...digits];
+  return chars.filter((d,i)=>d!=="5"||i===0||i===chars.length-1).join("");
+}
+/* 0 為變色龍：含 0 的組合承接前一磁場；若沒有前一磁場則以伏位起算。
+   包含 00 在內的所有含 0 組合均承接前一磁場；若無前一磁場才以伏位起算。開頭 5 所在首組為伏位；結尾 5 承接前一磁場。 */
+function splitAndClassify(digits){
+  if(digits.length<2)throw new Error("車牌轉換後不足兩位數，無法進行磁場分析。");
+  const pairs=[];let previousField=null;
+  for(let i=0;i<digits.length-1;i++){
+    const pair=digits.slice(i,i+2);let field;
+    if(pair.includes("0")){field=previousField||"伏位";previousField=field;}
+    else if(i===0&&digits[0]==="5"){field="伏位";previousField=field;}
+    else if(i===digits.length-2&&digits[digits.length-1]==="5"){field=previousField||"伏位";previousField=field;}
+    else{field=PAIR_TO_FIELD[pair];if(!field)throw new Error("數字組合 "+pair+" 不在 SASA 磁場表內，請檢查輸入或規則資料。");previousField=field;}
+    pairs.push({pair,field});
+  }
+  return pairs;
+}
+function analyzePlate(input){
+  const plate=normalizePlate(input),rawDigits=plateToDigits(plate),processedDigits=applyFiveRule(rawDigits);
+  const pairs=splitAndClassify(processedDigits);
+  const counts=Object.fromEntries(FIELD_ORDER.map(f=>[f,0]));
+  pairs.forEach(p=>counts[p.field]++);
+  const max=Math.max(...Object.values(counts));
+  const mainFields=max?FIELD_ORDER.filter(f=>counts[f]===max):[];
+  const nextValues=[...new Set(Object.values(counts).filter(n=>n>0&&n<max))].sort((a,b)=>b-a);
+  const subCount=nextValues[0]||0;
+  const subFields=subCount?FIELD_ORDER.filter(f=>counts[f]===subCount):[];
+  return {plate,rawDigits,processedDigits,pairs,counts,mainFields,mainCount:max,subFields,subCount};
+}
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function buildReport(r){
+  const lines=["SASA數字易經車牌分析","車牌："+r.plate,"字母數字轉換："+r.rawDigits,"主磁場："+(r.mainFields.join("、")||"無")+"（"+r.mainCount+"次）","副磁場："+(r.subFields.join("、")||"無")+(r.subCount?"（"+r.subCount+"次）":""),"八大磁場統計："];
+  FIELD_ORDER.forEach(f=>lines.push(f+"："+r.counts[f]+"次"));
+  lines.push("— SASA 數字能量美學","本分析為數字磁場參考，非結果保證。");
+  return lines.join("\n");
+}
+function renderResult(r){
+  document.getElementById("result-plate").textContent=r.plate;
+  document.getElementById("converted-number").textContent=r.rawDigits;
+  document.getElementById("main-fields").textContent=r.mainFields.join("、")||"—";
+  document.getElementById("main-count").textContent=r.mainCount?"各出現 "+r.mainCount+" 次":"無資料";
+  document.getElementById("sub-fields").textContent=r.subFields.join("、")||"—";
+  document.getElementById("sub-count").textContent=r.subCount?"各出現 "+r.subCount+" 次":"沒有次高磁場";
+  const max=Math.max(1,...Object.values(r.counts));
+  document.getElementById("field-list").innerHTML=FIELD_ORDER.map(f=>{
+    const n=r.counts[f];return '<div class="field-row"><span class="field-name">'+f+'</span><div class="track"><div class="bar" style="width:'+(n/max*100)+'%"></div></div><span class="field-count '+(n===0?"zero":"")+'">'+n+' 次</span></div>';
+  }).join("");
+  document.getElementById("interpretation-list").innerHTML=FIELD_ORDER.filter(f=>r.counts[f]>0).map(f=>{
+    const d=FIELD_INFO[f];return '<article class="field-card" style="--dot:'+d.color+'"><div class="field-card-head"><span class="field-dot"></span><h4>'+f+'</h4><span class="field-badge">'+d.tag+'</span></div><p>'+d.summary+'</p><p class="reminder"><b>財富：</b>'+d.wealth+'<br><b>事業：</b>'+d.career+'<br><b>貴人：</b>'+d.benefactor+'<br><b>人際：</b>'+d.relationship+'<br><b>行車提醒：</b>'+d.safety+'</p></article>';
+  }).join("");
+  document.getElementById("result-section").hidden=false;
+  document.getElementById("error-box").hidden=true;
+  document.getElementById("result-section").scrollIntoView({behavior:"smooth",block:"start"});
+}
+if(typeof document!=="undefined"){
+  let latest=null;
+  const form=document.getElementById("plate-form");
+  form.addEventListener("submit",e=>{e.preventDefault();try{latest=analyzePlate(document.getElementById("plate-input").value);renderResult(latest);}catch(err){const box=document.getElementById("error-box");box.textContent=err.message||"分析時發生錯誤，請重新輸入。";box.hidden=false;document.getElementById("result-section").hidden=true;}});
+  document.getElementById("reset-button").addEventListener("click",()=>{document.getElementById("plate-input").value="";document.getElementById("result-section").hidden=true;document.getElementById("error-box").hidden=true;document.getElementById("plate-input").focus();window.scrollTo({top:0,behavior:"smooth"});});
+  async function copyReport(){if(!latest)return;const txt=buildReport(latest);try{await navigator.clipboard.writeText(txt);alert("分析報告已複製，可以貼到 LINE 分享。");}catch(e){window.prompt("請複製以下分析報告：",txt);}}
+  document.getElementById("copy-button").addEventListener("click",copyReport);
+  document.getElementById("share-button").addEventListener("click",async()=>{if(!latest)return;const txt=buildReport(latest);if(navigator.share){try{await navigator.share({title:"SASA 車牌分析報告",text:txt});}catch(e){if(e.name!=="AbortError")copyReport();}}else copyReport();});
+  document.getElementById("line-button").addEventListener("click",()=>{if(!latest)return;const url="https://line.me/R/msg/text/?"+encodeURIComponent(buildReport(latest));window.open(url,"_blank","noopener,noreferrer");});
+  if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=3").catch(()=>{}));
+}
+if(typeof module!=="undefined"&&module.exports)module.exports={LETTER_VALUES,FIELD_PAIRS,FIELD_INFO,normalizePlate,plateToDigits,applyFiveRule,splitAndClassify,analyzePlate,buildReport};
+
+  </script>
+</body>
+</html>
