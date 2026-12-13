@@ -1,0 +1,32 @@
+databases:
+  - name: sasa-admin-db
+    databaseName: sasa_admin
+    user: sasa_admin
+    plan: free
+    region: singapore
+
+services:
+  - type: web
+    name: sasa-admin
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: sasa-admin
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/me
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sasa-admin-db
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_NAME
+        value: SASA 創辦人
