@@ -74,9 +74,8 @@ function analyzePlate(input){
   pairs.forEach(p=>counts[p.field]++);
   const max=Math.max(...Object.values(counts));
   const mainFields=max?FIELD_ORDER.filter(f=>counts[f]===max):[];
-  const nextValues=[...new Set(Object.values(counts).filter(n=>n>0&&n<max))].sort((a,b)=>b-a);
-  const subCount=nextValues[0]||0;
-  const subFields=subCount?FIELD_ORDER.filter(f=>counts[f]===subCount):[];
+  const subFields=FIELD_ORDER.filter(f=>counts[f]>0&&counts[f]<max);
+  const subCount=subFields.length?Math.max(...subFields.map(f=>counts[f])):0;
   return {plate,rawDigits,processedDigits,pairs,counts,mainFields,mainCount:max,subFields,subCount};
 }
 function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -92,7 +91,7 @@ function renderResult(r){
   document.getElementById("main-fields").textContent=r.mainFields.join("、")||"—";
   document.getElementById("main-count").textContent=r.mainCount?"各出現 "+r.mainCount+" 次":"無資料";
   document.getElementById("sub-fields").textContent=r.subFields.join("、")||"—";
-  document.getElementById("sub-count").textContent=r.subCount?"各出現 "+r.subCount+" 次":"沒有次高磁場";
+  document.getElementById("sub-count").textContent=r.subFields.length?"其他較少出現的磁場":"沒有副磁場";
   const max=Math.max(1,...Object.values(r.counts));
   document.getElementById("field-list").innerHTML=FIELD_ORDER.map(f=>{
     const n=r.counts[f];return '<div class="field-row"><span class="field-name">'+f+'</span><div class="track"><div class="bar" style="width:'+(n/max*100)+'%"></div></div><span class="field-count '+(n===0?"zero":"")+'">'+n+' 次</span></div>';
