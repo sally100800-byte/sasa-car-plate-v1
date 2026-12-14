@@ -43,7 +43,7 @@ function buildAnalysis(main,sub,counts){
  const mainFields=main.filter(f=>counts[f]>0),subFields=sub.filter(f=>counts[f]>0);
  const sections=[...mainFields.map(f=>({f,kind:'主磁場・主要性格'})),...subFields.map(f=>({f,kind:'副磁場・輔助特質'}))];
  sections.forEach(({f,kind})=>{const g=FIELD_GUIDE[f];const card=document.createElement('article');card.className='analysis-card';card.innerHTML='<span class="analysis-label">'+kind+' · '+counts[f]+'次</span><h4>'+f+'</h4><p><strong>個性特質：</strong>'+g.trait+'</p><p><strong>優勢表現：</strong>'+g.strength+'</p><p><strong>提醒調整：</strong>'+g.remind+'</p>';host.append(card)});
- const summary=document.createElement('article');summary.className='analysis-card';summary.innerHTML='<span class="analysis-label">整體提醒</span><h4>把優勢發揮，也替自己留一點調整空間</h4><p>主磁場是較明顯的性格傾向，副磁場則是輔助表現。每個磁場都有可發揮的優點，也有需要留意的地方；可依照實際生活情況，選擇一項提醒先練習。</p>';host.append(summary);
+ const summary=document.createElement('article');summary.className='analysis-card';summary.innerHTML='<span class="analysis-label">溫馨提醒</span><h4>把優勢發揮，也替自己留一點調整空間</h4><p>主磁場是較明顯的性格傾向，副磁場則是輔助表現。每個磁場都有可發揮的優點，也有需要留意的地方；可依照實際生活情況，選擇一項提醒先練習。</p>';host.append(summary);
 }
 function fmtSolar(s){return (s.getYear()-1911)+'年'+s.getMonth()+'月'+String(s.getDay()).padStart(2,'0')+'日'}function fmtLunar(l){return (l.getYear()-1911)+'年'+(l.getMonth()<0?'閏':'')+Math.abs(l.getMonth())+'月'+String(l.getDay()).padStart(2,'0')+'日'}
 function err(t){$('error').textContent=t;$('error').hidden=false;$('results').hidden=true}
