@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4eee8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SASA身分證流年">
+<meta name="description" content="SASA數字易經身分證流年批算。身分證號碼僅於本機瀏覽器計算，不上傳、不儲存。">
+<link rel="manifest" href="./manifest.webmanifest"><title>SASA 身分證流年批算</title>
+<script src="https://cdn.jsdelivr.net/npm/lunar-javascript@1.7.8/lunar.min.js"></script>
+<style>
+:root{--ink:#51485a;--muted:#8d8490;--gold:#c5a875;--rose:#c69eaa;--violet:#aaa3c5;--line:#e8ded8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;background:radial-gradient(ellipse at 15% 5%,#fff 0,transparent 38%),radial-gradient(ellipse at 92% 16%,#f3e4d8 0,transparent 34%),radial-gradient(ellipse at 15% 78%,#e8e5ef 0,transparent 38%),linear-gradient(145deg,#f8f6f2,#eee9e7 55%,#f7f3ed);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.48;background:radial-gradient(ellipse at 70% 35%,transparent 0 20%,#fff9 21%,transparent 22%),radial-gradient(ellipse at 30% 66%,transparent 0 25%,#fff8 26%,transparent 27%);filter:blur(13px)}
+.app{position:relative;width:min(100% - 26px,760px);margin:auto;padding:22px 0 40px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:18px}.mark{width:46px;height:46px;border-radius:17px;background:linear-gradient(145deg,#d9c7bd,#b5abc7);display:grid;place-items:center;color:white;font:28px Georgia;box-shadow:0 8px 22px #9d8b8833}.brand{font-size:18px;font-weight:800;letter-spacing:3px}.subbrand{font-size:10px;letter-spacing:1px;color:#928895}.tag{margin-left:auto;border:1px solid #dfd2c8;background:#ffffffa8;border-radius:99px;padding:7px 11px;font-size:10px;color:#87796f}
+.hero,.panel{border:1px solid #ffffffd9;border-radius:27px;background:#ffffffbd;box-shadow:0 18px 45px #97877e20;backdrop-filter:blur(13px)}.hero{padding:clamp(22px,5vw,38px)}.kicker{font-size:10px;letter-spacing:2px;color:#b18b8c;font-weight:800;margin:0 0 9px}h1{font-size:clamp(28px,7vw,39px);line-height:1.25;margin:0;color:#5c5263}h1 em{font-style:normal;color:#b58d9c}.intro{font-size:13px;color:#89808b;line-height:1.9;margin:11px 0 22px}
+label{display:block;font-size:12px;font-weight:700;margin:0 0 7px;color:#716675}input,select{width:100%;border:1px solid #e4d9d9;background:#fffdfb;border-radius:13px;padding:14px 13px;font:inherit;font-size:15px;color:var(--ink);outline:none}input:focus,select:focus{border-color:#b8a6bd;box-shadow:0 0 0 3px #b8a6bd22}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:14px}.full{grid-column:1/-1}.hint{font-size:11px;color:#978d97;line-height:1.7;margin:7px 0 16px}
+button{border:0;border-radius:14px;padding:14px 18px;font:inherit;font-weight:800;cursor:pointer}.primary{width:100%;color:white;background:linear-gradient(105deg,#c6a3ad,#aaa1c8 55%,#cdb58e);box-shadow:0 10px 24px #b19bad44}.secondary{background:#fff;border:1px solid #e5dadd;color:#776b7b;padding:10px 14px;font-size:12px}
+.error{margin-top:14px;padding:12px 14px;border-radius:13px;background:#fff0ef;color:#a45d5b;font-size:13px;line-height:1.7}.results{margin-top:18px}.panel{padding:20px;margin-bottom:14px}.result-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.eyebrow{font-size:10px;letter-spacing:1.8px;color:#b18b8c;font-weight:800;margin:0 0 5px}.result-top h2{font-size:21px;margin:0}.age{font-size:12px;color:#8c7d8e}.field-card{margin-top:16px;padding:22px;border-radius:20px;text-align:center;background:linear-gradient(135deg,#f9f5f1dd,#eeeaf5dd);border:1px solid #fff}.field-card small{font-size:11px;color:#918695}.field-card strong{display:block;font-size:36px;color:#a77f91;margin:5px 0}.field-card span{font-size:12px;color:#7d7183}.desc{font-size:14px;line-height:2;color:#6e6572;margin:13px 2px 0}.section-title{font-size:16px;font-weight:800;margin:0 0 12px}.tips{display:grid;gap:9px}.tip{padding:12px 13px;border-radius:14px;background:#fffaf7;border:1px solid #f0e7e2}.tip b{display:block;font-size:12px;margin-bottom:4px;color:#9a7888}.tip p{font-size:12px;line-height:1.8;margin:0;color:#776e79}.notice{font-size:11px;line-height:1.8;color:#968d96;margin:15px 2px 0}.sequence{font-size:12px;line-height:2;overflow-wrap:anywhere;color:#766d79}.sequence b{color:#a27e91}.footer{text-align:center;color:#a198a0;font-size:10px;letter-spacing:1px;padding:20px 0}.privacy{font-size:11px;color:#8c838d;line-height:1.8;margin-top:13px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.tag{font-size:9px;padding:6px 8px}.panel{padding:16px}}
+</style></head>
+<body><main class="app">
+<header><div class="mark">S</div><div><div class="brand">SASA</div><div class="subbrand">DIGITAL ENERGY · 數字易經美學</div></div><span class="tag">IDENTITY YEAR</span></header>
+<section class="hero"><p class="kicker">SASA 數字易經專屬工具</p><h1>身分證<span><em>流年批算</em></span></h1><p class="intro">結合出生年份與身分證數字，了解目前年齡階段所走的流年磁場，掌握生活方向與提醒。</p>
+<form id="form"><div class="grid">
+<div class="full"><label for="idno">身分證字號</label><input id="idno" maxlength="10" placeholder="請輸入身分證字號" autocomplete="off" autocapitalize="characters" spellcheck="false" required><div class="hint">身分證號碼只在目前裝置的瀏覽器內計算，不會上傳或保存。建議勿在公用設備輸入。</div></div>
+<div><label for="birth">出生年份（民國）</label><input id="birth" type="number" min="1" max="200" placeholder="例如：67" required></div>
+<div><label for="year">分析年份（民國）</label><input id="year" type="number" min="1" max="200" placeholder="例如：115" required></div>
+<div class="full"><label for="phase">流年時段</label><select id="phase"><option value="auto">依分析日期自動判斷中秋節前後</option><option value="before">中秋節前（上半年）</option><option value="after">中秋節起（下半年）</option></select></div>
+</div><button class="primary" type="submit">開始流年分析　→</button></form>
+<div id="error" class="error" hidden></div>
+</section>
+<section id="results" class="results" hidden>
+<article class="panel"><div class="result-top"><div><p class="eyebrow">ANALYSIS RESULT</p><h2>你的流年分析</h2></div><span id="age" class="age"></span></div>
+<div class="field-card"><small id="period"></small><strong id="field"></strong><span id="phaseText"></span></div>
+<p id="overview" class="desc"></p></article>
+<article class="panel"><h3 class="section-title">這段流年的生活解說</h3><div id="tips" class="tips"></div><p class="notice">本分析為 SASA 數字易經的磁場觀察與生活提醒，屬文化及個人參考，不代表實際財務、健康、感情或其他結果，也不能取代專業判斷。</p></article>
+<article class="panel"><h3 class="section-title">命格計算資訊</h3><p class="sequence" id="calc"></p></article>
+<button class="secondary" id="reset" type="button">重新分析</button>
+</section>
+<p class="privacy">隱私提醒：請確認身分證號碼輸入正確。此頁面採瀏覽器端運算，不設資料庫、不記錄輸入內容。</p>
+<footer class="footer">SASA 數字能量美學　© SASA DIGITAL ENERGY</footer>
+</main>
+<script>
+const fields={
+"生氣":{pairs:["14","28","39","67"],overview:"生氣磁場象徵活力、人際互動與貴人助力。這段時間可以多走出去、多交流，讓新的想法與人脈帶來不同機會。",tips:[["人際與貴人","多參與交流、主動聯繫，讓別人有機會認識你的能力。"],["工作與發展","適合拓展合作、接觸新資源；重要決定仍要確認條件。"],["生活提醒","保持積極，也要留意承諾是否超出自己的時間與能力。"]]},
+"天醫":{pairs:["13","27","49","68"],overview:"天醫磁場與財運、資源及事業發展有關。這段時間可以多留意收入機會、工作布局與長期累積，讓努力逐步轉化成成果。",tips:[["財運與資源","檢視收入、支出與可運用資源，留意合理的新機會。"],["事業與創業","適合思考經營方向、事業規劃或新的服務項目；先評估再行動。"],["生活提醒","不要只看眼前收益，資金安排與風險控管同樣重要。"]]},
+"延年":{pairs:["19","26","34","78"],overview:"延年磁場著重責任、管理、專業與承擔。這段時間容易把重心放在工作表現與長期目標，適合整理方向、累積實力。",tips:[["工作表現","可爭取職務、升遷或承擔更重要的任務。"],["合作關係","合夥前先談清楚權責、分工與利益分配。"],["生活提醒","別把所有責任都攬在自己身上，適時休息與溝通。"]]},
+"伏位":{pairs:["11","22","33","44","66","77","88","99"],overview:"伏位磁場象徵穩定、等待與累積。這段時間適合把步伐放穩，整理現況、打好基礎，不必急著求快。",tips:[["工作與生活","先把手邊事情做好，適合盤點計畫與穩定既有成果。"],["決策提醒","遇到選擇時多蒐集資訊，不必因外界催促而匆忙決定。"],["生活節奏","維持規律，持續累積，小步前進也能形成力量。"]]},
+"禍害":{pairs:["17","23","46","89"],overview:"禍害磁場提醒溝通、瑣事與情緒管理。這段時間可能覺得事情較零碎，容易因說話方式或小細節產生摩擦。",tips:[["溝通相處","重要事情盡量說清楚、留紀錄，避免一時情緒造成誤會。"],["工作細節","把任務分優先順序，避免被零碎雜事牽著走。"],["身心照顧","留意壓力與作息；身體不適應尋求合格醫療專業協助。"]]},
+"六煞":{pairs:["16","29","38","47"],overview:"六煞磁場常與情感、人際互動及內在感受有關。這段時間可以多留意關係中的需求與界線，避免把情緒悶在心裡。",tips:[["感情與家人","多溝通彼此期待，遇到分歧先理解再回應。"],["人際界線","不必勉強迎合所有人，清楚表達自己的界線。"],["生活提醒","情緒起伏時先讓自己沉澱，再處理重要對話。"]]},
+"五鬼":{pairs:["18","24","36","79"],overview:"五鬼磁場象徵變動、想法多與局勢轉折。這段時間可能同時面對多種選擇，適合保持彈性，但重要決定要避免衝動。",tips:[["事業與財務","面對新計畫先查證資訊、評估成本與風險。"],["家庭與關係","遇到變化時多溝通，不要只靠猜測理解對方。"],["生活提醒","把想法整理成步驟，避免同時開太多戰線。"]]},
+"絕命":{pairs:["12","37","48","69"],overview:"絕命磁場帶有強烈行動力與變動特質。這段時間可能更想突破現況、嘗試新方向，但也要留意風險與資源配置。",tips:[["工作與轉換","若考慮轉職或改變跑道，先準備計畫與備案。"],["投資與財務","避免孤注一擲，重大資金決策務必審慎評估。"],["生活提醒","行動力是優勢，搭配計畫與停看聽會更穩健。"]]}
+};
+const order=["生氣","天醫","延年","伏位","禍害","六煞","五鬼","絕命"];
+const map={};for(const n of order)for(const p of fields[n].pairs)map[p]=n;
+function convert(s){const letter=s[0].toUpperCase();const n=letter.charCodeAt(0)-64;return String(n).padStart(2,"0")+s.slice(1)}
+function splitPairs(s){return Array.from({length:s.length-1},(_,i)=>s.slice(i,i+2))}
+function classify(pair,previous){if(pair.includes("0"))return previous||"伏位";return map[pair]||"未對應"}
+function midAutumnDate(rocYear){const gy=rocYear+1911;for(let m=8;m<=10;m++){for(let d=1;d<=31;d++){const dt=new Date(gy,m-1,d);if(dt.getMonth()!==m-1)continue;try{const l=Solar.fromDate(dt).getLunar();if(l.getMonth()===8&&l.getDay()===15)return dt}catch(e){}}}return new Date(gy,8,15)}
+function explainRange(age,idx){if(age<13)return "0～13歲";const start=13+(idx-1)*5;return start+"～"+(start+5)+"歲"}
+document.getElementById("form").addEventListener("submit",e=>{e.preventDefault();const err=document.getElementById("error");err.hidden=true;
+const id=document.getElementById("idno").value.trim().toUpperCase().replace(/\s/g,"");const birth=Number(document.getElementById("birth").value),year=Number(document.getElementById("year").value),phase=document.getElementById("phase").value;
+if(!/^[A-Z][0-9]{9}$/.test(id)){err.textContent="請輸入正確格式：1個英文字母加9位數字。";err.hidden=false;return}
+if(!birth||!year||year<birth){err.textContent="請確認出生年份與分析年份，分析年份不可早於出生年份。";err.hidden=false;return}
+const age=year-birth;const converted=convert(id);const repeated=converted+converted;const pairs=splitPairs(repeated);let prev=null;const seq=pairs.map(p=>{const f=classify(p,prev);if(f!=="未對應")prev=f;return {p,f}});
+let idx=age<13?0:Math.floor((age-13)/5)+1;const md=midAutumnDate(year);let after=phase==="after"||(phase==="auto"&&new Date()>md);if(phase==="before")after=false;if(after&&age>=13)idx++;
+if(idx>=seq.length){err.textContent="目前教材提供的身分證細切長度尚未涵蓋此年齡，請補充高齡命格規則後再分析。";err.hidden=false;return}
+const active=seq[idx];if(active.f==="未對應"){err.textContent="目前這組數字尚無教材對應磁場，請確認規則後再分析。";err.hidden=false;return}
+const info=fields[active.f];document.getElementById("results").hidden=false;document.getElementById("age").textContent=age+"歲";document.getElementById("period").textContent="第"+(idx+1)+"個命格 · "+explainRange(age,idx);document.getElementById("field").textContent=active.f+"磁場";document.getElementById("phaseText").textContent=after?"中秋節氣轉換後（下半年）":"中秋節氣轉換前（上半年）";document.getElementById("overview").textContent=info.overview;
+document.getElementById("tips").innerHTML=info.tips.map(t=>'<div class="tip"><b>'+t[0]+'</b><p>'+t[1]+'</p></div>').join("");
+document.getElementById("calc").innerHTML="轉換數字："+converted+"<br>連續排列："+repeated+"<br>目前命格細切："+active.p+"<br>命格磁場："+active.f+"<br>中秋節切換日期："+md.getFullYear()+"/"+(md.getMonth()+1)+"/"+md.getDate()+"<br><span style='color:#9b8f9b'>此處僅顯示目前命格，不保存完整身分證號碼。</span>";
+document.getElementById("results").scrollIntoView({behavior:"smooth",block:"start"});
+});
+document.getElementById("reset").addEventListener("click",()=>{document.getElementById("form").reset();document.getElementById("results").hidden=true;document.getElementById("idno").value="";window.scrollTo({top:0,behavior:"smooth"})});
+document.getElementById("year").value=new Date().getFullYear()-1911;
+</script></body></html>
