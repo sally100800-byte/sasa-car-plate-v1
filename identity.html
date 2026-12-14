@@ -63,7 +63,7 @@ const id=document.getElementById("idno").value.trim().toUpperCase().replace(/\s/
 if(!/^[A-Z][0-9]{9}$/.test(id)){err.textContent="請輸入正確格式：1個英文字母加9位數字。";err.hidden=false;return}
 if(!birth||!year||year<birth){err.textContent="請確認出生年份與分析年份，分析年份不可早於出生年份。";err.hidden=false;return}
 const age=year-birth;const converted=convert(id);const repeated=converted+converted;const pairs=splitPairs(repeated);let prev=null;const seq=pairs.map(p=>{const f=classify(p,prev);if(f!=="未對應")prev=f;return {p,f}});
-let idx=age<13?0:Math.floor((age-13)/5)+1;const md=midAutumnDate(year);let after=phase==="after"||(phase==="auto"&&new Date()>md);if(phase==="before")after=false;if(after&&age>=13)idx++;
+const md=midAutumnDate(year);const today=new Date();const comparisonDate=new Date(year+1911,today.getMonth(),today.getDate());let after=phase==="after"||(phase==="auto"&&comparisonDate>=md);if(phase==="before")after=false;let idx=age<13?0:Math.floor((age-13)/5)+1;if(age>=68&&age%5===0&&!after)idx--;if(after&&age>=13)idx++;
 if(idx>=seq.length){err.textContent="目前教材提供的身分證細切長度尚未涵蓋此年齡，請補充高齡命格規則後再分析。";err.hidden=false;return}
 const active=seq[idx];if(active.f==="未對應"){err.textContent="目前這組數字尚無教材對應磁場，請確認規則後再分析。";err.hidden=false;return}
 const info=fields[active.f];document.getElementById("results").hidden=false;document.getElementById("age").textContent=age+"歲";document.getElementById("period").textContent="第"+(idx+1)+"個命格 · "+explainRange(age,idx);document.getElementById("field").textContent=active.f+"磁場";document.getElementById("phaseText").textContent=after?"中秋節氣轉換後（下半年）":"中秋節氣轉換前（上半年）";document.getElementById("overview").textContent=info.overview;
