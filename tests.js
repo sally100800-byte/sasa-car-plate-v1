@@ -8,7 +8,10 @@ assert.deepStrictEqual(core.splitAndClassify("49708").map(x=>[x.pair,x.field]), 
  ["49","天醫"],["97","五鬼"],["70","五鬼"],["08","五鬼"]
 ]);
 assert.deepStrictEqual(core.splitAndClassify("12003").map(x=>[x.pair,x.field]), [
- ["12","絕命"],["20","絕命"],["00","伏位"],["03","伏位"]
+ ["12","絕命"],["20","絕命"],["00","絕命"],["03","絕命"]
+]);
+assert.deepStrictEqual(core.splitAndClassify("0012").map(x=>[x.pair,x.field]), [
+ ["00","伏位"],["01","伏位"],["12","絕命"]
 ]);
 assert.strictEqual(core.plateToDigits("EPJ6258"), "515106258");
 assert.strictEqual(core.applyFiveRule("515106258"), "5110628");
