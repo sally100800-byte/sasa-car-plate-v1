@@ -44,6 +44,7 @@ app.post("/api/staff",auth,owner,async(req,res)=>{const {username,password,displ
 app.patch("/api/staff/:id",auth,owner,async(req,res)=>{const {active,role}=req.body||{};if(String(req.params.id)===String(req.session.staff.id))return res.status(400).json({error:"不能停用或降權自己的創辦人帳號"});const r=await pool.query("UPDATE staff SET active=COALESCE($1,active),role=COALESCE($2,role) WHERE id=$3 AND role<>'owner' RETURNING id,username,display_name,role,active",[typeof active==="boolean"?active:null,["manager","staff"].includes(role)?role:null,req.params.id]);if(!r.rowCount)return res.status(404).json({error:"找不到可管理的員工"});await audit(req,"staff.update",{id:req.params.id});res.json(r.rows[0]);});
 app.get("/api/audit",auth,owner,async(req,res)=>{const r=await pool.query("SELECT l.id,l.action,l.detail,l.created_at,s.display_name FROM audit_logs l LEFT JOIN staff s ON s.id=l.staff_id ORDER BY l.created_at DESC LIMIT 200");res.json(r.rows);});
 app.use(express.static(path.join(__dirname,"public")));
+app.get(["/admin","/admin/"],(req,res)=>res.sendFile(path.join(__dirname,"public","admin.html")));
 app.get("*",(req,res)=>res.sendFile(path.join(__dirname,"public","index.html")));
 app.use((err,req,res,next)=>{console.error(err);res.status(500).json({error:"系統發生錯誤，請稍後再試"});});
 init().then(()=>app.listen(PORT,"0.0.0.0",()=>console.log("SASA Admin listening on "+PORT))).catch(e=>{console.error("Database initialization failed",e);process.exit(1);});
