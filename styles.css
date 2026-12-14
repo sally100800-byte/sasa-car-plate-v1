@@ -48,3 +48,24 @@ footer{text-align:center;color:#aaa4b2;font-size:9px;letter-spacing:1px;padding:
 [hidden]{display:none!important}
 @media(max-width:520px){.app-shell{width:min(100% - 22px,760px);padding-top:13px}.hero{border-radius:22px;padding:26px 19px 22px}.summary-card{padding:14px;min-height:110px}.summary-card strong{font-size:18px}.panel{padding:15px}.plate-result{align-items:flex-start}.plate-result strong{font-size:18px}.number-conversion strong{font-size:15px}.share-panel{align-items:flex-start;flex-direction:column}.share-actions{justify-content:flex-start}.field-row{grid-template-columns:50px 1fr 38px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* 平台首頁儀表板 */
+.dashboard{margin:0 0 26px;padding:25px 22px 19px;border:1px solid #e8e2ef;border-radius:24px;background:#ffffffc9;box-shadow:0 8px 28px #5144770a}
+.dashboard-heading .eyebrow{color:var(--rose);margin-bottom:6px}
+.dashboard-heading h1{font-size:clamp(23px,5vw,31px);color:var(--ink);letter-spacing:.5px}
+.dashboard-heading>p:last-child{font-size:12px;color:var(--muted);line-height:1.7;margin:8px 0 18px}
+.module-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.module-card{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:15px 14px;border-radius:17px;border:1px solid #e9e3ef;background:linear-gradient(145deg,#fff,#faf8fd);color:var(--ink);text-decoration:none;min-height:150px}
+.module-active{border-color:#d8cce8;background:linear-gradient(145deg,#f2effa,#fff8fa);box-shadow:0 5px 15px #796b9a12;transition:transform .15s,box-shadow .15s}
+.module-active:hover{transform:translateY(-2px);box-shadow:0 9px 20px #796b9a20}
+.module-icon{font-size:23px}
+.module-title{font-size:14px;font-weight:800}
+.module-desc{font-size:10px;line-height:1.65;color:var(--muted)}
+.module-link{margin-top:auto;color:#8b6e9d;font-size:11px;font-weight:800}
+.module-status{margin-top:auto;padding:4px 8px;border-radius:99px;background:#f3f0f5;color:#938b9b;font-size:9px}
+.module-wide{grid-column:1/-1;min-height:128px}
+.privacy-note{font-size:10px;color:#898296;line-height:1.7;margin:14px 2px 0}
+#plate-tool{scroll-margin-top:16px}
+.hero h2{position:relative;z-index:1;font-size:clamp(29px,7vw,40px);line-height:1.28;letter-spacing:1px;margin:0;color:#fff}
+.hero h2 span{color:#f8e6d0}
+@media(max-width:420px){.dashboard{padding:20px 15px}.module-grid{gap:8px}.module-card{padding:13px 11px;min-height:145px}.module-title{font-size:13px}.module-desc{font-size:9px}}
