@@ -1,13 +1,13 @@
 {
-  "name": "SASA 數字易經車牌分析",
-  "short_name": "SASA 車牌分析",
-  "description": "SASA 數字易經專屬車牌磁場分析工具",
+  "name": "SASA 數字易經分析平台",
+  "short_name": "SASA 數字分析",
+  "description": "SASA 數字易經個人與雙人磁場分析工具",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#fbfaff",
-  "theme_color": "#24213f",
+  "theme_color": "#d9d8f2",
   "lang": "zh-TW",
   "icons": [
     {
