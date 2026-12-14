@@ -1,5 +1,6 @@
 const assert = require("assert");
 const core = require("./app.js");
+const birthday = require("./birthday.js");
 assert.strictEqual(core.plateToDigits("RC2287"), "1832287");
 assert.deepStrictEqual(core.splitAndClassify("1832287").map(x=>[x.pair,x.field]), [
  ["18","五鬼"],["83","六煞"],["32","禍害"],["22","伏位"],["28","生氣"],["87","延年"]
@@ -30,3 +31,15 @@ assert.deepStrictEqual(core.splitAndClassify("5110628").map(x=>[x.pair,x.field])
 assert.strictEqual(Object.values(core.FIELD_PAIRS).flat().length,64);
 assert.strictEqual(new Set(Object.values(core.FIELD_PAIRS).flat()).size,64);
 console.log("All SASA V1.0 checks passed.");
+
+// SASA birthday parsing confirmation cases
+assert.deepStrictEqual(birthday.splitPairs("49708").map(x=>x.pair), ["49","97","70","08"]);
+assert.deepStrictEqual(birthday.splitPairs("12003").map(x=>x.pair), ["12","20","00","03"]);
+assert.deepStrictEqual(birthday.splitPairs("0012").map(x=>[x.pair,x.field]), [["00","伏位"],["01","伏位"],["12","絕命"]]);
+assert.strictEqual(birthday.applyFive("75928"), "7928");
+const birthdayResult=birthday.analyze(75,9,28,"lunar");
+assert.strictEqual(birthdayResult.original,"75928");
+assert.strictEqual(birthdayResult.processed,"7928");
+assert.deepStrictEqual(birthdayResult.main,["生氣","六煞","五鬼"]);
+assert.deepStrictEqual(birthdayResult.sub,[]);
+console.log("SASA birthday checks passed.");
