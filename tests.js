@@ -13,6 +13,15 @@ assert.deepStrictEqual(core.splitAndClassify("12003").map(x=>[x.pair,x.field]), 
 assert.deepStrictEqual(core.splitAndClassify("0012").map(x=>[x.pair,x.field]), [
  ["00","伏位"],["01","伏位"],["12","絕命"]
 ]);
+assert.strictEqual(core.applyFiveRule("51234"), "51234"); // 頭部 5 保留
+assert.strictEqual(core.applyFiveRule("12534"), "1234"); // 中間 5 刪除
+assert.strictEqual(core.applyFiveRule("12345"), "12345"); // 尾端 5 保留
+assert.deepStrictEqual(core.splitAndClassify("514").map(x=>[x.pair,x.field]), [
+ ["51","伏位"],["14","生氣"]
+]);
+assert.deepStrictEqual(core.splitAndClassify("145").map(x=>[x.pair,x.field]), [
+ ["14","生氣"],["45","生氣"]
+]);
 assert.strictEqual(core.plateToDigits("EPJ6258"), "515106258");
 assert.strictEqual(core.applyFiveRule("515106258"), "5110628");
 assert.deepStrictEqual(core.splitAndClassify("5110628").map(x=>[x.pair,x.field]), [
